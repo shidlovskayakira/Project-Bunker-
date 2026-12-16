@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="BunkerGame/BunkerGame.vcxproj" Id="3226df08-8c5c-4b19-90f0-bb4c43dcde5c" />
+</Solution>
