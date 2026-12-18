@@ -1,7 +1,13 @@
 ﻿#pragma once
 #include <string>
-using namespace std;
 
-void startTextMessage(int& food, int& water, int& medkit, int& day, int hp[], string characterTeam[]);
-int resourceGeneration(int food, int water, int medkit);
-int dayCount(int day);
+void StartGame();
+void resourceGeneration();
+void dayCount();
+
+//визуал
+void typeText(string text, int speed);
+void startTextMessage();
+void television();
+void bunkerDoor();
+void bunkerRoom();
