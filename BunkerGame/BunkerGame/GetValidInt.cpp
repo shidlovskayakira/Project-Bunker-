@@ -18,7 +18,7 @@ int getValidInt(int minNum, int maxNum) {
         if (input >> choice && !(input >> extra) && correctAnswer(choice, minNum, maxNum)) {
             return choice;
         }
-        cout << "Введите целое число от " << minNum << " до " << maxNum << ": ";
+        cout << "       Введите целое число от " << minNum << " до " << maxNum << ": ";
     }
     throw runtime_error("Ввод завершён.");
 }

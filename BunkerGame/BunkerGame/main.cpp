@@ -74,6 +74,8 @@ void resourceCount(int& food, int& water, int& medkit) {
 void HPCount(int hp[], string characterTeam[]) {
     cout << "                             СОСТОЯНИЕ КОМАНДЫ: \n\n";
 
+    deathOfChar(hp, characterTeam);
+    
     char symbolHP = '+', symbolNoHP = '-';
     for (int i = 0; i < 3; i++) {
         cout << "                  " << characterTeam[i] << "\t\t";

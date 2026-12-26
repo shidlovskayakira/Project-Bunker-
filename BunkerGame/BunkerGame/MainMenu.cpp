@@ -64,8 +64,7 @@ void showMainMenu() {
 
 int choiceOnStart() {
 
-    int choiceInMenu;
-    cin >> choiceInMenu;
+    int choiceInMenu = getValidInt(1, 3);
 
     return choiceInMenu;
 }

@@ -10,11 +10,11 @@ bool deathOfChar(int hp[], const string characterTeam[]) {
         } else {
             alive = true;
         }
-        cout << characterTeam[i] << ": " << hp[i] << " HP";
+        /*cout << characterTeam[i] << ": " << hp[i] << " HP";
         if (hp[i] == 0) {
             cout << " — выбыл";
         }
-        cout << endl;
+        cout << endl;*/
     }
     return alive;
 }
