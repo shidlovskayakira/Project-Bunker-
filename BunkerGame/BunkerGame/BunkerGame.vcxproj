@@ -159,6 +159,7 @@
     <ClInclude Include="EverydayChoice.h" />
     <ClInclude Include="GetValidInt.h" />
     <ClInclude Include="GoOnExpedition.h" />
+    <ClInclude Include="main.h" />
     <ClInclude Include="MainMenu.h" />
     <ClInclude Include="StartGame.h" />
     <ClInclude Include="UseMedkit.h" />

@@ -3,7 +3,6 @@
 #include <ctime>
 #include <windows.h>
 #include "StartGame.h"
-using namespace std;
 
 void typeText(string text, int speed) {
     for (int i = 0; i < text.length(); i++) {
@@ -152,24 +151,9 @@ void resourceGeneration(int& food, int& water, int& medkit) {
     medkit = rand() % 3;
 }
 
-void dayCount(int& day) {
-    cout << "\n\n";
-    cout << "================================================================================\n";
-    cout << "                                   ";
-    cout << day << "\n";
-    cout << "================================================================================\n\n";
-    day++;
-}
-
 void StartGame() {
     television();
     startTextMessage();
     bunkerDoor();
     bunkerRoom();
-    
-    int food = 0;
-    int water = 0;
-    int medkit = 0;
-    resourceGeneration(food, water, medkit);
-    
 }
