@@ -1,5 +1,4 @@
 ﻿#pragma once
-#include <iostream>
+#include <string>
 
-bool deathOfChar(int hp[], string characterTeam[]);
-//true - персонаж живой, false - персонаж умер
+bool deathOfChar(int hp[], const std::string characterTeam[]);
