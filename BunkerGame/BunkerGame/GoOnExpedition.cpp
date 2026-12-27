@@ -1,20 +1,48 @@
 ﻿#include <iostream>
+#include <string>
+#include <cstdlib>
 #include "GoOnExpedition.h"
 #include "GetValidInt.h"
-#include "DeathOfChar.h"
 using namespace std;
-void descriptionCharacters(string characterTeam[], int hp[])
-{
-    characterTeam[0] = "Борис";
-    characterTeam[1] = "Марина";
-    characterTeam[2] = "Игорь";
-    hp[0] = 100;
-    hp[1] = 100;
-    hp[2] = 100;
 
-    cout << "Ваша команда:\n";
-    cout << "1. Борис - военный, добывает еду\n";
-    cout << "2. Марина - врач, добывает аптечки\n";
-    cout << "3. Игорь - инженер, добывает воду\n";
-    cout << "Здоровье каждого: 100\n";
+// вызывать на 3, 6 и 9 день
+void goOnExpedition(int& food, int& water, int& medkit, int hp[], string characterTeam[])
+{
+    cout << "Кого отправить на вылазку?\n";
+    for (int i = 0; i < 3; i++)
+    {
+        if (hp[i] > 0)
+            cout << i + 1 << ". " << characterTeam[i] << " (здоровье: " << hp[i] << ")\n";
+    }
+
+    int choice = getValidInt(1, 3);
+    while (hp[choice - 1] <= 0)
+    {
+        cout << "Этот персонаж погиб, выберите другого\n";
+        choice = getValidInt(1, 3);
+    }
+
+    if (choice == 1)
+    {
+        int found = rand() % 3 + 2; // 2-4
+        food += found;
+        cout << characterTeam[0] << " принес еду: " << found << "\n";
+    }
+    else if (choice == 2)
+    {
+        int found = rand() % 2 + 1; // 1-2
+        medkit += found;
+        cout << characterTeam[1] << " принесла аптечки: " << found << "\n";
+    }
+    else
+    {
+        int found = rand() % 3 + 2; // 2-4
+        water += found;
+        cout << characterTeam[2] << " принес воду: " << found << "\n";
+    }
+
+    hp[choice - 1] -= 20;
+    if (hp[choice - 1] < 0)
+        hp[choice - 1] = 0;
+    cout << "Здоровье: " << hp[choice - 1] << "\n";
 }

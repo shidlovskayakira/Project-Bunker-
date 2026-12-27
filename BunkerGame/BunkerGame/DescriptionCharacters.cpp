@@ -1,10 +1,9 @@
 ﻿#include <iostream>
 #include <string>
 #include "DescriptionCharacters.h"
-#include "GetValidInt.h"
 using namespace std;
 
-void descriptionCharacters(string characterTeam[], int hp[])
+void descriptionCharacters(int hp[], string characterTeam[])
 {
     characterTeam[0] = "Борис";
     characterTeam[1] = "Марина";
