@@ -3,7 +3,7 @@
 #include "DescriptionCharacters.h"
 using namespace std;
 
-void descriptionCharacters(int hp[], string characterTeam[])
+void descriptionCharacters(string characterTeam[], int hp[])
 {
     characterTeam[0] = "Борис";
     characterTeam[1] = "Марина";
