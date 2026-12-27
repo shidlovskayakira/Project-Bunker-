@@ -1,11 +1,12 @@
 ﻿#include <iostream>
+#include <string>
 #include "UseMedkit.h"
 #include "GetValidInt.h"
-#include "DeathOfChar.h"
 using namespace std;
-void useMedkit(int& medkits, string characterTeam[], int hp[])
+
+void useMedkit(int& medkit, int hp[], string characterTeam[])
 {
-    if (medkits <= 0)
+    if (medkit <= 0)
     {
         cout << "Аптечек нет\n";
         return;
@@ -31,6 +32,6 @@ void useMedkit(int& medkits, string characterTeam[], int hp[])
     hp[choice - 1] += 30;
     if (hp[choice - 1] > 100)
         hp[choice - 1] = 100;
-    medkits--;
+    medkit--;
     cout << characterTeam[choice - 1] << ": здоровье " << hp[choice - 1] << "\n";
 }
