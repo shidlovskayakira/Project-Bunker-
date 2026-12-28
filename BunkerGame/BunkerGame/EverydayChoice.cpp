@@ -1,4 +1,5 @@
 ﻿#include <iostream>
+#include <string>
 #include "EverydayChoice.h"
 #include "GetValidInt.h"
 using namespace std;

@@ -1,4 +1,5 @@
 ﻿#include "main.h"
+using namespace std;
 
 int main() {
 	setlocale(LC_CTYPE, "Russian");
@@ -22,15 +23,15 @@ int main() {
             system("cls");
             StartGame();
 
-            int day = 1, food = 0, water = 0, medkit = 0, hp[3] = { 100, 100, 100 };
-            string characterTeam[3] = { "Макс", "Юля", "Андрей" }; //модуль Цыка
+            int day = 1, food = 0, water = 0, medkit = 0, hp[3];
+            string characterTeam[3];
 
+            descriptionCharacters(characterTeam, hp);
             resourceGeneration(food, water, medkit);
-            /*DescriptionCharacters(characterTeam, hp);*/
-
-            bool usedEvents[10] = { false };
 
             while (day <= 10) {
+                bool usedEvents[10] = { false };
+
                 dayCount(day);
                 resourceCount(food, water, medkit);
                 HPCount(hp, characterTeam);
@@ -45,12 +46,19 @@ int main() {
                 resourceCount(food, water, medkit);
                 HPCount(hp, characterTeam);
 
-                /*if (day - 1 == 3 || day - 1 == 6 || day - 1 == 9) {
-                    goOnExpedition(food, water, medkit, characterTeam);
-                }*/
+                if (day - 1 == 3 || day - 1 == 6 || day - 1 == 9) {
+                    goOnExpedition(food, water, medkit, characterTeam, hp);
+                    //обновление
+                    system("cls");
+                    day--;
+                    dayCount(day);
+                    resourceCount(food, water, medkit);
+                    HPCount(hp, characterTeam);
+                }
 
                 char1Choice(food, water, characterTeam, hp);
 
+                //обновление
                 system("cls");
                 day--;
                 dayCount(day);
@@ -58,6 +66,7 @@ int main() {
                 HPCount(hp, characterTeam);
                 char2Choice(food, water, characterTeam, hp);
 
+                //обновление
                 system("cls");
                 day--;
                 dayCount(day);
@@ -65,11 +74,27 @@ int main() {
                 HPCount(hp, characterTeam);
                 char3Choice(food, water, characterTeam, hp);
 
-                /*useMedkit(medkit, characterTeam, hp);*/
+
+                //обновление
+                system("cls");
+                day--;
+                dayCount(day);
+                resourceCount(food, water, medkit);
+                HPCount(hp, characterTeam);
+                useMedkit(medkit, characterTeam, hp);
+
+                //обновление
+                system("cls");
+                day--;
+                dayCount(day);
+                resourceCount(food, water, medkit);
+                HPCount(hp, characterTeam);
 
                 if (!deathOfChar(hp, characterTeam) || checkEnd(hp, day - 1, characterTeam)) {
                     break;
                 }
+
+                cout << "\n\n\n                                                   ПЕРЕЙТИ К СЛЕДУЮЩЕМУ ДНЮ ==> \n\n\n";
 
                 system("pause");
             }

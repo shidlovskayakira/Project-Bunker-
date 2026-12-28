@@ -2,4 +2,4 @@
 #include <string>
 using namespace std;
 
-void useMedkit(int& medkit, int hp[], string characterTeam[]);
+void useMedkit(int& medkit, string characterTeam[], int hp[]);

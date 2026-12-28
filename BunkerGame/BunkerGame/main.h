@@ -14,8 +14,7 @@
 #include "EverydayChoice.h"
 #include "GetValidInt.h"
 #include "DeathOfChar.h"
-using namespace std;
 
 void dayCount(int& day);
 void resourceCount(int& food, int& water, int& medkit);
-void HPCount(int hp[], string characterTeam[]);
+void HPCount(int hp[], std::string characterTeam[]);
