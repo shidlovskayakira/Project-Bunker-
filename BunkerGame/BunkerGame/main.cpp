@@ -5,6 +5,8 @@ int main() {
 
 	system("mode con cols=80 lines=40");
 	SetConsoleTitleA("Bunker");
+
+    system("color 0A");
     
     //----------------------- НАЧАЛО ИГРЫ -----------------------
 
@@ -17,20 +19,61 @@ int main() {
 
         switch (choiceInMenu) {
         case 1: {
-            //очищение окна
             system("cls");
             StartGame();
 
-            int day = 1, food = 0, water = 0, medkit = 0, hp[3] = { 100, 100, 0 };
-            string characterTeam[3] = { "Макс", "Юля", "Андрей" };
+            int day = 1, food = 0, water = 0, medkit = 0, hp[3] = { 100, 100, 100 };
+            string characterTeam[3] = { "Макс", "Юля", "Андрей" }; //модуль Цыка
 
             resourceGeneration(food, water, medkit);
             /*DescriptionCharacters(characterTeam, hp);*/
 
-            dayCount(day);
-            resourceCount(food, water, medkit);
-            HPCount(hp, characterTeam);
-            system("pause");
+            bool usedEvents[10] = { false };
+
+            while (day <= 10) {
+                dayCount(day);
+                resourceCount(food, water, medkit);
+                HPCount(hp, characterTeam);
+                cout << "\n\n\n                                                      ПЕРЕЙТИ К СОБЫТИЮ ДНЯ ==> \n\n\n";
+                system("pause");
+
+                eventOfDay(food, water, medkit, hp, characterTeam, usedEvents);
+
+                system("cls");
+                day--;
+                dayCount(day);
+                resourceCount(food, water, medkit);
+                HPCount(hp, characterTeam);
+
+                /*if (day - 1 == 3 || day - 1 == 6 || day - 1 == 9) {
+                    goOnExpedition(food, water, medkit, characterTeam);
+                }*/
+
+                char1Choice(food, water, characterTeam, hp);
+
+                system("cls");
+                day--;
+                dayCount(day);
+                resourceCount(food, water, medkit);
+                HPCount(hp, characterTeam);
+                char2Choice(food, water, characterTeam, hp);
+
+                system("cls");
+                day--;
+                dayCount(day);
+                resourceCount(food, water, medkit);
+                HPCount(hp, characterTeam);
+                char3Choice(food, water, characterTeam, hp);
+
+                /*useMedkit(medkit, characterTeam, hp);*/
+
+                if (!deathOfChar(hp, characterTeam) || checkEnd(hp, day - 1, characterTeam)) {
+                    break;
+                }
+
+                system("pause");
+            }
+
             break;
         }
         case 2:
@@ -78,9 +121,12 @@ void HPCount(int hp[], string characterTeam[]) {
     
     char symbolHP = '+', symbolNoHP = '-';
     for (int i = 0; i < 3; i++) {
-        cout << "                  " << characterTeam[i] << "\t\t";
+        if (hp[i] > 100) hp[i] = 100;
+
+        cout << "                  " << left<< setw(20) << setfill(' ') << characterTeam[i];
+
         if (hp[i] > 0) {
-            cout << hp[i] << " HP   [ " << setw(hp[i] / 10) << setfill(symbolHP) << symbolHP;
+            cout << right << setw(3) << setfill(' ') << hp[i] << " HP   [ " << setw(hp[i] / 10) << setfill(symbolHP) << symbolHP;
             if ((10 - hp[i] / 10) > 0) {
                 cout << setw(10 - hp[i] / 10) << setfill(symbolNoHP) << symbolNoHP;
             }

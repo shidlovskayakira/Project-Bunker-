@@ -1,8 +1,7 @@
-#include <iostream>
+ï»¿#include <iostream>
 #include "EverydayChoice.h"
 #include "GetValidInt.h"
 using namespace std;
-
 
 void everydayChoice(int& food, int& water, string characterTeam[], int hp[])
 {
@@ -11,32 +10,27 @@ void everydayChoice(int& food, int& water, string characterTeam[], int hp[])
     char3Choice(food, water, characterTeam, hp);
 }
 
-
 void char1Choice(int& food, int& water, string characterTeam[], int hp[])
 {
-    if (hp[0] <= 0)
-    {
-        cout << characterTeam[0] << " âûáûë èç èãðû.\n";
-        return;
-    }
+    if (hp[0] <= 0) return;
 
     int choice;
 
-    cout << "\n" << characterTeam[0] << ", ïîðà ðåøèòü, ÷åì ïîäêðåïèòüñÿ!\n";
-    cout << "1. Åäà è âîäà (+10 HP)\n";
-    cout << "2. Òîëüêî åäà (0 HP)\n";
-    cout << "3. Òîëüêî âîäà (0 HP)\n";
-    cout << "4. Íè÷åãî (-20 HP)\n";
+    cout << "\n\n    " << characterTeam[0] << ", Ð¿Ð¾Ñ€Ð° Ñ€ÐµÑˆÐ¸Ñ‚ÑŒ, Ñ‡ÐµÐ¼ Ð¿Ð¾Ð´ÐºÑ€ÐµÐ¿Ð¸Ñ‚ÑŒÑÑ!\n";
+    cout << "        1. Ð•Ð´Ð° Ð¸ Ð²Ð¾Ð´Ð° (+10 HP)\n";
+    cout << "        2. Ð¢Ð¾Ð»ÑŒÐºÐ¾ ÐµÐ´Ð° (0 HP)\n";
+    cout << "        3. Ð¢Ð¾Ð»ÑŒÐºÐ¾ Ð²Ð¾Ð´Ð° (0 HP)\n";
+    cout << "        4. ÐÐ¸Ñ‡ÐµÐ³Ð¾ (-20 HP)\n";
 
     while (true)
     {
-        cout << "Âàø âûáîð: ";
+        cout << "    Ð’Ð°Ñˆ Ð²Ñ‹Ð±Ð¾Ñ€: ";
         choice = getValidInt(1, 4);
 
         if ((choice == 1 || choice == 2) && food <= 0)
-            cout << "Åäû íåò!\n";
+            cout << "    Ð•Ð´Ñ‹ Ð½ÐµÑ‚!\n";
         else if ((choice == 1 || choice == 3) && water <= 0)
-            cout << "Âîäû íåò!\n";
+            cout << "    Ð’Ð¾Ð´Ñ‹ Ð½ÐµÑ‚!\n";
         else
             break;
     }
@@ -61,29 +55,25 @@ void char1Choice(int& food, int& water, string characterTeam[], int hp[])
 
 void char2Choice(int& food, int& water, string characterTeam[], int hp[])
 {
-    if (hp[1] <= 0)
-    {
-        cout << characterTeam[1] << " âûáûëà èç èãðû.\n";
-        return;
-    }
+    if (hp[1] <= 0) return;
 
     int choice;
 
-    cout << "\n" << characterTeam[1] << ", ïîðà ðåøèòü, ÷åì ïîäêðåïèòüñÿ!\n";
-    cout << "1. Åäà è âîäà (+10 HP)\n";
-    cout << "2. Òîëüêî åäà (0 HP)\n";
-    cout << "3. Òîëüêî âîäà (0 HP)\n";
-    cout << "4. Íè÷åãî (-20 HP)\n";
+    cout << "\n\n    " << characterTeam[1] << ", Ð¿Ð¾Ñ€Ð° Ñ€ÐµÑˆÐ¸Ñ‚ÑŒ, Ñ‡ÐµÐ¼ Ð¿Ð¾Ð´ÐºÑ€ÐµÐ¿Ð¸Ñ‚ÑŒÑÑ!\n";
+    cout << "        1. Ð•Ð´Ð° Ð¸ Ð²Ð¾Ð´Ð° (+10 HP)\n";
+    cout << "        2. Ð¢Ð¾Ð»ÑŒÐºÐ¾ ÐµÐ´Ð° (0 HP)\n";
+    cout << "        3. Ð¢Ð¾Ð»ÑŒÐºÐ¾ Ð²Ð¾Ð´Ð° (0 HP)\n";
+    cout << "        4. ÐÐ¸Ñ‡ÐµÐ³Ð¾ (-20 HP)\n";
 
     while (true)
     {
-        cout << "Âàø âûáîð: ";
+        cout << "    Ð’Ð°Ñˆ Ð²Ñ‹Ð±Ð¾Ñ€: ";
         choice = getValidInt(1, 4);
 
         if ((choice == 1 || choice == 2) && food <= 0)
-            cout << "Åäû íåò!\n";
+            cout << "    Ð•Ð´Ñ‹ Ð½ÐµÑ‚!\n";
         else if ((choice == 1 || choice == 3) && water <= 0)
-            cout << "Âîäû íåò!\n";
+            cout << "    Ð’Ð¾Ð´Ñ‹ Ð½ÐµÑ‚!\n";
         else
             break;
     }
@@ -108,29 +98,25 @@ void char2Choice(int& food, int& water, string characterTeam[], int hp[])
 
 void char3Choice(int& food, int& water, string characterTeam[], int hp[])
 {
-    if (hp[2] <= 0)
-    {
-        cout << characterTeam[2] << " âûáûë èç èãðû.\n";
-        return;
-    }
+    if (hp[2] <= 0) return;
 
     int choice;
 
-    cout << "\n" << characterTeam[2] << ", ïîðà ðåøèòü, ÷åì ïîäêðåïèòüñÿ!\n";
-    cout << "1. Åäà è âîäà (+10 HP)\n";
-    cout << "2. Òîëüêî åäà (0 HP)\n";
-    cout << "3. Òîëüêî âîäà (0 HP)\n";
-    cout << "4. Íè÷åãî (-20 HP)\n";
+    cout << "\n\n    " << characterTeam[2] << ", Ð¿Ð¾Ñ€Ð° Ñ€ÐµÑˆÐ¸Ñ‚ÑŒ, Ñ‡ÐµÐ¼ Ð¿Ð¾Ð´ÐºÑ€ÐµÐ¿Ð¸Ñ‚ÑŒÑÑ!\n";
+    cout << "        1. Ð•Ð´Ð° Ð¸ Ð²Ð¾Ð´Ð° (+10 HP)\n";
+    cout << "        2. Ð¢Ð¾Ð»ÑŒÐºÐ¾ ÐµÐ´Ð° (0 HP)\n";
+    cout << "        3. Ð¢Ð¾Ð»ÑŒÐºÐ¾ Ð²Ð¾Ð´Ð° (0 HP)\n";
+    cout << "        4. ÐÐ¸Ñ‡ÐµÐ³Ð¾ (-20 HP)\n";
 
     while (true)
     {
-        cout << "Âàø âûáîð: ";
+        cout << "    Ð’Ð°Ñˆ Ð²Ñ‹Ð±Ð¾Ñ€: ";
         choice = getValidInt(1, 4);
 
         if ((choice == 1 || choice == 2) && food <= 0)
-            cout << "Åäû íåò!\n";
+            cout << "    Ð•Ð´Ñ‹ Ð½ÐµÑ‚!\n";
         else if ((choice == 1 || choice == 3) && water <= 0)
-            cout << "Âîäû íåò!\n";
+            cout << "    Ð’Ð¾Ð´Ñ‹ Ð½ÐµÑ‚!\n";
         else
             break;
     }

@@ -1,4 +1,5 @@
 ﻿#include <iostream>
+#include <string>
 #include "DeathOfChar.h"
 using namespace std;
 

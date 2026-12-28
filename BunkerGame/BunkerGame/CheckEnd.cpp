@@ -11,7 +11,7 @@ void typeEndText(string text, int speed) {
     }
 }
 
-bool CheckEnd(int hp[], int day, string characterTeam[]) {
+bool checkEnd(int hp[], int day, string characterTeam[]) {
 	//кол-во живых персонажей
 	int aliveCount = 0;
 
